@@ -1,0 +1,16 @@
+# 临时快照、真实导出与中间产物不进版本库
+_scratch/
+scix-reader-notes-out/
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 本地数据库快照（真实读者数据）
+*.sqlite
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.db
+*.db-wal
+*.db-shm

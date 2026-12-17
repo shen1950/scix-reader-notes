@@ -1,0 +1,80 @@
+{
+  "generated_at": "2026-12-18T00:00:00Z",
+  "client": {
+    "name": "玻尔·科学空间",
+    "version": "0.11.11"
+  },
+  "real_snapshot_smoke": {
+    "exit_code": 0,
+    "databases": [
+      {
+        "role": "reader-v3",
+        "snapshot_sha256": "56caa76b5c034d7d31fc0ec5437157d786a05e5d8071ad64144e783476fd659e",
+        "original_matches_snapshot": true
+      },
+      {
+        "role": "reader-library",
+        "snapshot_sha256": "bf000e7b3eebe14232e7e27a6f799ad07fcb866df99e38eaacc52cd4dcc2fb2e",
+        "original_matches_snapshot": true
+      }
+    ],
+    "counts": {
+      "documents": 10,
+      "documents_with_annotations": 0,
+      "annotations": 0,
+      "pages_with_annotations": 0,
+      "skipped_rows": 0,
+      "invalid_json_rows": 0
+    },
+    "field_completeness_counts": {
+      "reader_v3_documents": 10,
+      "reader_v3_documents_with_title": 10,
+      "reader_v3_file_rows": 13,
+      "reader_v3_unique_file_hashes": 9,
+      "reader_v3_roots": 6,
+      "library_document_rows": 1,
+      "library_account_rows": 1,
+      "library_binding_rows": 1,
+      "library_document_title_present": 1,
+      "library_document_authors_present": 1,
+      "library_document_page_count_present": 1,
+      "library_document_resume_page_present": 1,
+      "library_document_last_read_at_present": 1,
+      "library_document_document_hash_present": 1
+    },
+    "schema_sources": [
+      {
+        "kind": "reader-v3",
+        "table": "reader_documents"
+      },
+      {
+        "kind": "reader-library",
+        "table": "library_rows"
+      }
+    ],
+    "warnings": [
+      "未发现批注记录（数据库可能只保存文档与阅读进度，或该客户端版本未在 SQLite 中保存高亮/批注）。"
+    ],
+    "annotation_schema_present_in_sqlite": false,
+    "real_content_printed_to_stdout": false,
+    "real_export_location": "_scratch/real-export (gitignored)"
+  },
+  "tests": {
+    "command": "py -3 -m unittest discover -s tests -v",
+    "count": 12,
+    "failures": 0,
+    "errors": 0,
+    "result": "OK"
+  },
+  "lint": {
+    "command": "py -3 ../scix-skill-lint/scripts/skill_lint.py .",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 2,
+    "warning_notes": [
+      "CLOUD003 _scratch：工作区规定的临时快照/真实导出目录，打包上云时排除",
+      "CLOUD003 output：工作区规定的统计报告目录，打包上云时排除"
+    ],
+    "infos": 1
+  }
+}
