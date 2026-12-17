@@ -18,7 +18,7 @@
 - **真实快照冒烟**：退出码 0；10 个文档、0 条批注、0 跳过行、0 无效 JSON；原库与快照 sha256 一致（原库未被写入）；真实导出只在 `_scratch/real-export/`（已 gitignore）。统计见 `output/verification-summary.json`。
 - **Lint**：`skill_lint.py` 退出码 0，error 0 / warn 2 / info 1；warn 为 `CLOUD003` 对 `_scratch/` 与 `output/` 目录的提醒（工作区规定目录，上云包已排除）。
 - **本地安装**：`C:\Users\LENOVO\.bohrium\skills\scix-reader-notes\`（仅 `SKILL.md`、`scripts/reader_notes.py`、`scripts/README.md`、`references/schema-notes.md`；4 文件读回 sha256 与项目副本完全一致）。`.bohrium` 是 C 盘真实目录而非 Junction（已按规则确认，不重建不清理）。
-- **GitHub**：公开仓库 `https://github.com/shen1950/scix-reader-notes` 已创建；本地 git 初始化与 main 分支提交/推送见下方验证记录。
+- **GitHub**：公开仓库 `https://github.com/shen1950/scix-reader-notes` 已创建并推送 `main`（初始提交 `51af34b`，远端 `refs/heads/main` 校验一致；仓库 `private=false`，`default_branch=main`）。
 - **玻尔云端发布**：ZIP 链路全部成功。
   - staging id：`a3946a4b-eac8-4e5e-8191-fa6fc9b93ce0`
   - skill id：`2581`，状态 `drafted` → 已发布 `1.0.0`
@@ -41,8 +41,17 @@ EXIT=0; documents=10; documents_with_annotations=0; annotations=0; skipped_rows=
 py -3 ../scix-skill-lint/scripts/skill_lint.py .
 LINT_EXIT=0; error 0 / warn 2 / info 1
 
-wsweep sweep --apply / check：见收尾记录
+py -3 tools/workspace-hygiene/wsweep.py sweep --project projects/01-agent-tooling/scix-reader-notes --apply
+py -3 tools/workspace-hygiene/wsweep.py check --project projects/01-agent-tooling/scix-reader-notes
+CHECK_EXIT=0
 ```
+
+- wsweep 首次把根目录 `SKILL.md` 收进 `output/`；已移回并在 `.wsproject` 的 `keep_in_root` 登记 `SKILL.md`、`LICENSE`，重跑后门禁通过。
+- 本地安装读回 sha256：
+  - `SKILL.md`：`1a971f2042b7990a89c048714b2443b17a703d14b742361dde68948e6ed95d9c`
+  - `scripts/reader_notes.py`：`f947f72126739dfd3bf703c25b4840acaa0e372c3066133989cdfac5fd43b4d8`
+  - `scripts/README.md`：`2dcc854fdfd643e1bd8674735404e0df251b96efafc518183642c32921d688cf`
+  - `references/schema-notes.md`：`9b9c6a4914941226232b04a6307a1d1bb46743e3f76fa0388eb633bcb228f6bb`
 
 ## 限制 / 已知坑
 
@@ -56,4 +65,3 @@ wsweep sweep --apply / check：见收尾记录
 1. **云端可见性**：`visibility public` 已返回成功且搜索可见，但 `bohr skills detail` 中 `scixVisible=false`、`certified=false`；如网页端展示/审核开关未自动变化，需要用户登录玻尔网页端确认或提交展示审核。
 2. **新会话发现**：本地 Skill 已安装到 `~/.bohrium/skills/scix-reader-notes`，通常在下一个新对话轮次才会被客户端发现/加载；本轮未声称已在运行时加载。
 3. **真实批注来源确认**：若用户认为阅读器里已有高亮/批注，请确认它们是否在云同步或其它位置；当前本地 SQLite 快照内为 0 条。
-4. **GitHub 推送**：若 `git push` 因凭据/网络失败，本地提交已保留，需要用用户现有凭据重试推送 `main`。
